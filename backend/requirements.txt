@@ -1,0 +1,11 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+requests
+pymupdf
+python-docx
+langchain-text-splitters
+ollama
+chromadb
