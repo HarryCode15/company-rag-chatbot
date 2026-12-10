@@ -16,7 +16,7 @@ def ask_question(question: str) -> dict:
     query_embedding = generate_embeddings([question])[0]
 
     # 2. Retrieve relevant document chunks
-    results = search_chunks(query_embedding, top_k=10)
+    results = search_chunks(query_embedding, top_k=5)
 
     if not results:
         return {

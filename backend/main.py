@@ -10,8 +10,17 @@ from pydantic import BaseModel
 from rag import ask_question
 from chat_history.history import create_conversation, save_message
 
+from fastapi.middleware.cors import CORSMiddleware
+
 
 app = FastAPI(title="Company RAG Chatbot")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DOCUMENT_DIR = BASE_DIR / "documents"
